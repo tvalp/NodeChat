@@ -1,0 +1,151 @@
+/* Genel gövde */
+body {
+    background: #121212;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* height yerine min-height */
+    margin: 0;
+    padding: 10px; /* kenarlarda biraz boşluk */
+    box-sizing: border-box;
+}
+
+/* Uygulama alanı */
+#app {
+    background: #1e1e1e;
+    width: 100%;
+    max-width: 500px;   /* geniş ekranlarda 500px geçmez */
+    height: 90vh;       /* ekranın %90'ı kadar */
+    max-height: 650px;  /* ama fazla uzamaz */
+    border-radius: 15px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Başlık */
+#app h1 {
+    text-align: center;
+    color: #7c4dff;
+    padding: 15px;
+    margin: 0;
+    font-size: 5vw; /* küçük ekranlarda küçülür */
+    max-font-size: 24px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+/* Mesaj penceresi */
+#window {
+    background: rgba(255, 255, 255, 0.05);
+    flex: 1;
+    margin: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+/* Mesajlar */
+#output p {
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: #2b2b2b;
+    border-radius: 10px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+#output p strong {
+    color: #7c4dff;
+}
+
+/* Yazıyor bildirimi */
+#feedback p {
+    font-style: italic;
+    color: #aaa;
+    margin: 5px;
+}
+
+/* Input alanı */
+.ucgr {
+    display: grid;
+    grid-template-columns: 2fr 4fr 1fr;
+    gap: 10px;
+    padding: 15px;
+    background: #1a1a1a;
+    border-top: 1px solid #2a2a2a;
+}
+
+/* Ortak input stilleri */
+.ucgr input, .ucgr button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* İsim alanı */
+#gönderen {
+    background: #2b2b2b;
+    color: #f5f5f5;
+}
+
+/* Mesaj alanı */
+#mesaj {
+    background: #2b2b2b;
+    color: #f5f5f5;
+}
+
+/* Buton */
+#gönder {
+    background: #7c4dff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#gönder:hover {
+    background: #651fff;
+}
+
+/* --- RESPONSIVE AYARLAR --- */
+
+/* 768px altında (tablet ve telefon) */
+@media (max-width: 768px) {
+    #app {
+        height: 95vh;
+        max-height: none;
+    }
+
+    .ucgr {
+        grid-template-columns: 1fr; /* hepsi alt alta */
+    }
+
+    #app h1 {
+        font-size: 20px;
+    }
+}
+
+/* 480px altında (küçük telefon) */
+@media (max-width: 480px) {
+    #app h1 {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    #output p {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .ucgr input, .ucgr button {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+
+.sa{
+    color: red;
+}
